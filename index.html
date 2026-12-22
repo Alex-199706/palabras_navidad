@@ -35,7 +35,7 @@
       padding-bottom: 60px;
     }
 
-    /* Nieve sutil de fondo */
+    /* Nieve y corazones de fondo */
     .snow-container {
       position: fixed;
       top: 0;
@@ -49,18 +49,22 @@
 
     .snowflake {
       position: absolute;
-      top: -10px;
-      color: rgba(255, 255, 255, 0.75);
+      top: -15px;
+      color: rgba(255, 255, 255, 0.8);
       font-size: 1rem;
       user-select: none;
       animation: fall linear infinite;
     }
 
+    .snowflake.heart {
+      color: rgba(235, 90, 115, 0.82);
+    }
+
     @keyframes fall {
-      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
-      15% { opacity: 0.8; }
-      85% { opacity: 0.7; }
-      100% { transform: translateY(105vh) translateX(25px); opacity: 0; }
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(28px) rotate(20deg); opacity: 0; }
     }
 
     .container {
@@ -179,6 +183,18 @@
       margin: 22px auto 26px;
     }
 
+    /* Grid de 3 fotos: 2 arriba y 1 abajo centrada */
+    .photo-grid.triangle {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-grid.triangle .polaroid:nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
     .polaroid {
       background: #fdf6ec;
       padding: 10px 10px 18px 10px;
@@ -263,6 +279,12 @@
       .section-card {
         padding: 24px 18px;
       }
+      .photo-grid.triangle {
+        grid-template-columns: 1fr;
+      }
+      .photo-grid.triangle .polaroid:nth-child(3) {
+        max-width: 100%;
+      }
       .polaroid img {
         height: 220px;
       }
@@ -332,7 +354,7 @@
     <section class="section-card">
       <h2 class="section-title">Nuestros días :3</h2>
 
-      <div class="photo-grid">
+      <div class="photo-grid triangle">
         <figure class="polaroid" style="--rot: -1deg;">
           <img src="foto5.jpg" alt="Comiendo juntos">
           <figcaption class="caption">Nuestras finanzas en comida</figcaption>
@@ -341,7 +363,7 @@
           <img src="foto6.jpg" alt="Saliendo juntos">
           <figcaption class="caption">De paseo contigo</figcaption>
         </figure>
-        <figure class="polaroid" style="--rot: -1.2deg;">
+        <figure class="polaroid" style="--rot: -0.5deg;">
           <img src="foto7.jpg" alt="Foto graciosa de nosotros">
           <figcaption class="caption">Nosotros siendo nosotros</figcaption>
         </figure>
@@ -418,16 +440,22 @@
   </div>
 
   <script>
-    // Generador sutil de nieve
+    // Generador de nieve, destellos y corazones
     const snowContainer = document.getElementById('snow');
-    const flakes = 32;
-    for (let i = 0; i < flakes; i++) {
+    const items = 70;
+    const symbols = ['❄', '•', '✦', '♥', '❤', '♡'];
+
+    for (let i = 0; i < items; i++) {
       const flake = document.createElement('div');
+      const symbol = symbols[Math.floor(Math.random() * symbols.length)];
       flake.classList.add('snowflake');
-      flake.textContent = ['❄', '•', '✦'][Math.floor(Math.random() * 3)];
+      if (symbol === '♥' || symbol === '❤' || symbol === '♡') {
+        flake.classList.add('heart');
+      }
+      flake.textContent = symbol;
       flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
-      flake.style.animationDuration = (Math.random() * 7 + 8) + 's';
+      flake.style.fontSize = (Math.random() * 12 + 9) + 'px';
+      flake.style.animationDuration = (Math.random() * 7 + 7) + 's';
       flake.style.animationDelay = (Math.random() * 10) + 's';
       snowContainer.appendChild(flake);
     }
